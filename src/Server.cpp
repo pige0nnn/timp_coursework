@@ -6,6 +6,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <cctype>
 
 Server::Server() : port(33333), serverSocket(-1), logger("/var/log/vcalc.log") {}
 
@@ -70,6 +71,7 @@ void Server::handleClient(int clientSocket) {
     }
 
     if (msg.length() < 16 + 56) {
+        logger.log("Ошибка: сообщение слишком короткое", 1);
         send(clientSocket, "ERR", 3, 0);
         return;
     }
@@ -77,6 +79,19 @@ void Server::handleClient(int clientSocket) {
     std::string login = msg.substr(0, msg.length() - 16 - 56);
     std::string salt16 = msg.substr(msg.length() - 16 - 56, 16);
     std::string hash = msg.substr(msg.length() - 56);
+
+    if (salt16.length() != 16) {
+        logger.log("Ошибка: неверная длина соли", 1);
+        send(clientSocket, "ERR", 3, 0);
+        return;
+    }
+    for (char c : salt16) {
+        if (!isxdigit(c)) {
+            logger.log("Ошибка: соль содержит недопустимые символы", 1);
+            send(clientSocket, "ERR", 3, 0);
+            return;
+        }
+    }
 
     if (!clientDB.userExists(login) || 
         !Authenticator::verifyHash(salt16, clientDB.getPassword(login), hash)) {
