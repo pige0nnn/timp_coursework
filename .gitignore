@@ -1,5 +1,12 @@
+# Папки сборки
 build/
 *.o
 server
 server.log
+
+# Тестовые клиенты
 dumb_client/
+
+# Сгенерированная документация Doxygen
+docs/html/
+docs/latex/
