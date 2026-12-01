@@ -64,3 +64,33 @@ make
 
 # 4. Запустите тесты
 ./tests
+```
+
+
+## Документирование (Doxygen)
+
+Для генерации документации используется система Doxygen. В репозитории хранится только итоговый PDF-файл (`docs/latex/refman.pdf`).
+
+### Установка Doxygen и LaTeX
+```bash
+sudo apt update
+sudo apt install doxygen graphviz texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-lang-cyrillic
+```
+###Генерация документации:
+```bash
+doxygen Doxyfile
+```
+###Откройте HTML-документацию:
+```bash
+xdg-open docs/html/index.html
+```
+###Соберите PDF-документацию(готовый PDF будет лежать в docs/latex/refman.pdf):
+```bash
+cd docs/latex
+make
+```
+
+
+
+
+
