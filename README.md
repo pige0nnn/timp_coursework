@@ -76,15 +76,15 @@ make
 sudo apt update
 sudo apt install doxygen graphviz texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-lang-cyrillic
 ```
-###Генерация документации:
+Генерация документации:
 ```bash
 doxygen Doxyfile
 ```
-###Откройте HTML-документацию:
+Откройте HTML-документацию:
 ```bash
 xdg-open docs/html/index.html
 ```
-###Соберите PDF-документацию(готовый PDF будет лежать в docs/latex/refman.pdf):
+Соберите PDF-документацию(готовый PDF будет лежать в docs/latex/refman.pdf):
 ```bash
 cd docs/latex
 make
