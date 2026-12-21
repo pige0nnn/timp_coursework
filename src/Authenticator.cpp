@@ -5,6 +5,12 @@
 #include <algorithm>
 #include <cctype>
 
+/**
+ * @brief Вычисляет хеш SHA-224 от соли и пароля.
+ * @param salt16 Соль (16 hex-символов).
+ * @param password Пароль.
+ * @return Хеш в hex-формате.
+ */
 std::string Authenticator::computeSHA224Hash(const std::string& salt16, const std::string& password) {
     CryptoPP::SHA224 hash;
     std::string digest;
@@ -17,6 +23,13 @@ std::string Authenticator::computeSHA224Hash(const std::string& salt16, const st
     return digest;
 }
 
+/**
+ * @brief Проверяет хеш.
+ * @param salt16 Соль.
+ * @param password Пароль.
+ * @param storedHash Хеш от клиента.
+ * @return true если хеши совпадают, иначе false.
+ */
 bool Authenticator::verifyHash(const std::string& salt16, const std::string& password, const std::string& storedHash) {
     std::string computedHash = computeSHA224Hash(salt16, password);
     

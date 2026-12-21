@@ -1,6 +1,12 @@
 #include "Server.h"
 #include <iostream>
 
+/**
+ * @brief Точка входа программы.
+ * @param argc Количество аргументов командной строки.
+ * @param argv Массив аргументов командной строки.
+ * @return Код возврата (0 при успехе, 1 при исключении).
+ */
 int main(int argc, const char** argv) {
     try {
         Server server;

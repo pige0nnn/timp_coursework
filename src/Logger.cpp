@@ -3,6 +3,10 @@
 #include <ctime>
 #include <stdexcept>
 
+/**
+ * @brief Конструктор, открывающий файл журнала.
+ * @param filename Путь к файлу журнала.
+ */
 Logger::Logger(const std::string& filename) {
     logFile.open(filename, std::ios::app);
     if (!logFile.is_open()) {
@@ -10,8 +14,16 @@ Logger::Logger(const std::string& filename) {
     }
 }
 
+/**
+ * @brief Деструктор, закрывающий файл.
+ */
 Logger::~Logger() { if (logFile.is_open()) logFile.close(); }
 
+/**
+ * @brief Записывает сообщение в журнал.
+ * @param message Текст сообщения.
+ * @param severity Уровень важности (0 - INFO, 1 - WARNING, 2 - CRITICAL).
+ */
 void Logger::log(const std::string& message, int severity) {
     std::lock_guard<std::mutex> lock(mtx);
     time_t now = time(nullptr);

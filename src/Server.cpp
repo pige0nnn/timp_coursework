@@ -8,8 +8,16 @@
 #include <string>
 #include <cctype>
 
+/**
+ * @brief Конструктор, инициализирующий порт и журнал.
+ */
 Server::Server() : port(33333), serverSocket(-1), logger("/var/log/vcalc.log") {}
 
+/**
+ * @brief Запускает сервер.
+ * @param argc Количество аргументов.
+ * @param argv Массив аргументов.
+ */
 void Server::start(int argc, const char** argv) {
     UserInterface ui;
     if (!ui.Parser(argc, argv)) {
@@ -59,6 +67,10 @@ void Server::start(int argc, const char** argv) {
     }
 }
 
+/**
+ * @brief Обрабатывает одного клиента.
+ * @param clientSocket Сокет клиента.
+ */
 void Server::handleClient(int clientSocket) {
     char buffer[4096];
     ssize_t bytesRead = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);

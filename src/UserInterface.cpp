@@ -2,6 +2,9 @@
 #include <sstream>
 #include <iostream>
 
+/**
+ * @brief Конструктор, создающий парсер.
+ */
 UserInterface::UserInterface() : desc("Allowed options") {
     desc.add_options()
         ("help,h", "Show help")
@@ -10,6 +13,12 @@ UserInterface::UserInterface() : desc("Allowed options") {
         ("port,p", po::value<uint16_t>(&params.port)->default_value(33333), "Server port");
 }
 
+/**
+ * @brief Выполняет разбор аргументов.
+ * @param argc Количество аргументов.
+ * @param argv Массив аргументов.
+ * @return true если разбор успешен, false если запрошена справка.
+ */
 bool UserInterface::Parser(int argc, const char** argv) {
     if (argc <= 1) {
         return false;
@@ -25,6 +34,10 @@ bool UserInterface::Parser(int argc, const char** argv) {
     return true;
 }
 
+/**
+ * @brief Возвращает строку с описанием параметров (справку).
+ * @return Строка со списком опций.
+ */
 std::string UserInterface::getDescription() {
     std::ostringstream ss;
     ss << desc;
